@@ -1,5 +1,6 @@
 import React, { useContext, useRef } from 'react'
 import { TodoContext } from '../context';
+import { actions } from '../reducer';
 
 
 function CreateTodo() {
@@ -15,7 +16,7 @@ function CreateTodo() {
       task: inputRef.current.value,
       isComplete: false, 
     }    
-    dispatch({type:"ADD_TODO", payload: newTodo})
+    dispatch({type: actions.ADD_TODO, payload: newTodo})
     inputRef.current.value = ''
   }
   return (

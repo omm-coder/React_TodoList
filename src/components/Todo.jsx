@@ -2,6 +2,7 @@ import { useContext, useEffect } from "react"
 import { FaXmark } from "react-icons/fa6"
 import { MdEdit } from "react-icons/md"
 import { TodoContext } from "../context"
+import { actions } from "../reducer"
 
 const Todo = ({id, task, isComplete, openModel}) => {
     const {dispatch} = useContext(TodoContext)
@@ -14,14 +15,14 @@ const Todo = ({id, task, isComplete, openModel}) => {
         <div className="flex items-center gap-2">
             <input 
             type="checkBox" checked={isComplete}
-            onChange={() => dispatch({type: "COMPLETE", payload: id})}
+            onChange={() => dispatch({type: actions.COMPLETE, payload: id})}
             />
             <h1 className={`text-pretty ${isComplete && "line-through" }`}>{task}</h1>
         </div>
         <div className="flex gap-2 items-center">
             <span onClick={() => openModel(id, task, isComplete)}><MdEdit /></span>
             <span 
-            onClick={() => dispatch({type: "REMOVE_TODO", payload: {id, task, isComplete}})}>
+            onClick={() => dispatch({type: actions.REMOVE_TODO, payload: {id, task, isComplete}})}>
             <FaXmark color="red"/>
             </span>
         </div>

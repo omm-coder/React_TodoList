@@ -1,11 +1,12 @@
 import { useContext } from "react"
 import { FaXmark } from "react-icons/fa6"
 import { TodoContext } from "../context"
+import { actions } from "../reducer";
 
 function Model({obj, onCLose, children}) {
     const {dispatch} = useContext(TodoContext);
     const handleSave = () => {
-        dispatch({type: "UPDATE_TODO", payload: obj});
+        dispatch({type: actions.UPDATE_TODO, payload: obj});
         onCLose();
     }
   return (

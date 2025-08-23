@@ -6,7 +6,8 @@ export const TodoContext = createContext();
 
 export const TodoContextProvider = ({children}) => {
 
-    const [todos, dispatch] = useReducer(todoReducer, []);
+    const intialTodos = JSON.parse(localStorage.getItem("todos")) || []
+    const [todos, dispatch] = useReducer(todoReducer, intialTodos);
 
     return (
         <TodoContext.Provider value={{todos, dispatch}}>
